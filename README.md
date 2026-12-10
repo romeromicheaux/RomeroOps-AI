@@ -1,9 +1,24 @@
 # RomeroOps-AI
+
+![RomeroOps AI Operations Platform](assets/portfolio-banner.svg)
+
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge) ![Slack](https://img.shields.io/badge/Slack-4A154B?style=for-the-badge) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-12616E?style=for-the-badge)
+
+## Animated architecture overview
+
+![Animated AWS architecture](assets/animated-architecture.svg)
+
+*Simplified illustrative flow, not live telemetry. Existing service icon assets are reused. See the interactive architecture for detailed request and return paths.*
+
 ## Live Interactive Architecture
 
 [🚀 Explore the RomeroOps-AI Interactive Architecture](https://romeromicheaux.github.io/RomeroOps-AI/architecture/)
 
 RomeroOps-AI is a Slack-based AI operations assistant built with Node.js and Amazon Bedrock. It allows a user to submit a prompt through a Slack slash command and receive an AI-generated response directly inside Slack.
+
+## Connected platform capabilities
+
+The existing interactive architecture documents three distinct workflows: Slack AI operations on EC2 (Bedrock model `zai.glm-4.7-flash`), historical RAG through API Gateway and Lambda using a Bedrock Knowledge Base backed by S3, and automated incident investigation through CloudWatch, EventBridge, Lambda and Bedrock Amazon Nova Lite, with S3 reports and SNS email notifications. Slack credentials are retrieved from Secrets Manager. These are separate workflows sharing the Bedrock platform, not a multi-agent messaging system.
 
 ## How It Works
 
