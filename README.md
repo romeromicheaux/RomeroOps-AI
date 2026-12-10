@@ -12,43 +12,7 @@
 
 ## Architecture — static technical reference
 
-```mermaid
-flowchart TD
-    U["Slack operator"] --> S["Slack"]
-    S --> E["Amazon EC2<br/>Node.js · Slack Bolt"]
-    SM["AWS Secrets Manager"] -. credentials .-> E
-    E -->|/compliment| B["Amazon Bedrock"]
-    B -. model .-> GLM["LLM · GLM 4.7 Flash"]
-    B -->|AI response| E
-    E -->|reply| S
-    E -->|/investigate| API["Amazon API Gateway"]
-    WEB["Browser dashboard"] --> API
-    API --> R["AWS Lambda<br/>RAG investigator"]
-    R --> KB["RAG · Amazon Bedrock<br/>Knowledge Base"]
-    KB -. historical documents .-> H["Amazon S3"]
-    R -->|historical matches| API
-    APP["Simulated monitored application"] --> CW["Amazon CloudWatch"]
-    CW --> EB["Amazon EventBridge"]
-    EB --> I["AWS Lambda<br/>Incident investigator"]
-    I --> B
-    B -. incident model .-> N["LLM · Amazon Nova Lite"]
-    B -->|analysis| I
-    I --> REPORT["Amazon S3<br/>Investigation reports"]
-    I --> SNS["Amazon SNS"]
-    SNS --> MAIL["Responder email"]
-    classDef input fill:#204776,stroke:#91b9e8,color:#fff
-    classDef compute fill:#48318b,stroke:#b7a5ff,color:#fff
-    classDef model fill:#95551b,stroke:#ffbd70,color:#fff
-    classDef rag fill:#125c68,stroke:#75d9e6,color:#fff
-    classDef security fill:#17594d,stroke:#78c9b6,color:#fff
-    classDef event fill:#71344c,stroke:#ed98b6,color:#fff
-    class U,S,WEB,APP,MAIL input
-    class E,I,R compute
-    class B,GLM,N model
-    class API,KB,H,REPORT rag
-    class SM security
-    class CW,EB,SNS event
-```
+![Static technical architecture with AWS service icons](assets/static-architecture.svg)
 
 ## Live Interactive Architecture
 
