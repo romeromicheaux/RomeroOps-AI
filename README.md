@@ -4,6 +4,12 @@
 
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=for-the-badge) ![Slack](https://img.shields.io/badge/Slack-4A154B?style=for-the-badge) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge) ![RAG](https://img.shields.io/badge/RAG-12616E?style=for-the-badge)
 
+## Animated architecture overview
+
+![Animated AWS architecture](assets/animated-architecture.svg)
+
+*Simplified illustrative flow, not live telemetry. Existing service icon assets are reused. See the interactive architecture for detailed request and return paths.*
+
 ## Architecture — static technical reference
 
 ```mermaid
@@ -43,12 +49,6 @@ flowchart TD
     class SM security
     class CW,EB,SNS event
 ```
-
-## Animated architecture overview
-
-![Animated AWS architecture](assets/animated-architecture.svg)
-
-*Simplified illustrative flow, not live telemetry. Existing service icon assets are reused. See the interactive architecture for detailed request and return paths.*
 
 ## Live Interactive Architecture
 
